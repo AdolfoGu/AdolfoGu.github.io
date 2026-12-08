@@ -42,8 +42,14 @@ nav a:hover{color:var(--accent)}
 .secondary{border-color:var(--border);background:var(--surface);color:var(--text)}
 .location{margin-top:20px;font-size:.88rem}
 .hero-visual{max-width:390px;justify-self:center;width:100%}
-.portrait-card{padding:14px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
-.portrait-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:13px;background:var(--accent-soft)}
+.identity-card{padding:14px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+.identity-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:13px;background:linear-gradient(145deg,var(--accent-soft),var(--surface));border:1px solid var(--border)}
+.identity-art::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:28px 28px;opacity:.35}
+.identity-orbit{position:absolute;z-index:-1;border:1px solid var(--accent);border-radius:50%;opacity:.22;width:76%;aspect-ratio:1}
+.orbit-two{width:55%;border-style:dashed;transform:rotate(-25deg)}
+.identity-mark{font-size:clamp(4rem,10vw,7rem);font-weight:850;letter-spacing:-.09em;line-height:1;color:var(--text)}
+.identity-mark span{color:var(--accent)}
+.identity-code{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:600 .68rem/1.4 system-ui,sans-serif;letter-spacing:.16em;color:var(--muted)}
 .portrait-caption{display:flex;align-items:center;gap:12px;padding:17px 5px 5px}
 .portrait-caption strong,.portrait-caption small{display:block}
 .portrait-caption small{color:var(--muted);font-size:.79rem}
