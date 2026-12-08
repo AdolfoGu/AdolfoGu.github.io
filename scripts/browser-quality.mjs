@@ -14,13 +14,14 @@ const failures=[];
 try {
   for (const viewport of [{width:1280,height:900},{width:390,height:844}]) {
     for (const item of pages) {
-      const context = await browser.newContext({viewport, reducedMotion:'reduce', colorScheme:'light'});
+      const context = await browser.newContext({viewport, reducedMotion:'no-preference', colorScheme:'light'});
       try {
         await context.route('**/*', route => {
           const u = new URL(route.request().url());
           return u.origin===origin ? route.continue() : route.abort();
         });
         const page=await context.newPage();
+        page.setDefaultTimeout(10000);
         const errors=[];
         page.on('pageerror', err=>errors.push(err.name));
         const response=await page.goto(origin+item.path,{waitUntil:'load'});
@@ -49,10 +50,13 @@ try {
           assert.equal(await motion.getAttribute('aria-pressed'),'true');
           await motion.click();
           assert.equal(await motion.getAttribute('aria-pressed'),'false');
+          await page.emulateMedia({reducedMotion:'reduce'});
+          assert.equal(await motion.isVisible(),false,'motion toggle hidden when OS requests reduced motion');
+          assert.equal(await page.locator('.identity-art .ring-spin').first().evaluate(el=>getComputedStyle(el).animationName),'none');
         }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const result=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
-        const issues=result.violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.length}));
+        const issues=result.violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.length,targets:v.nodes.map(n=>n.target)}));
         console.log(JSON.stringify({path:item.path,width:viewport.width,accessibility:issues,incomplete:result.incomplete.length}));
         if(issues.some(v=>v.impact==='critical'||v.impact==='serious')) failures.push(item.path+' '+viewport.width+': serious accessibility findings');
         assert.deepEqual(errors,[],'uncaught JavaScript errors');
