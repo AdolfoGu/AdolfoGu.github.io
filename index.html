@@ -11,7 +11,35 @@
   <meta property="og:url" content="https://adolfogu.github.io/">
   <title>Adolfo Gutiérrez | IA, automatización y tecnología</title>
   <link rel="icon" href="src/img/logo.png">
-  <link rel="stylesheet" href="src/styles/portfolio-v2.css">
+  <link rel="stylesheet" href="src/styles/portfolio-v2.css?v=3">
+<style>
+    /* Self-contained hero artwork: no image, script, CDN or cached stylesheet required. */
+    .hero-visual .identity-card{padding:14px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+    .hero-visual .identity-art{display:block;position:relative;overflow:hidden;aspect-ratio:1;border-radius:13px;border:1px solid var(--border);background:radial-gradient(circle at 50% 44%,var(--accent-soft),var(--surface) 74%)}
+    .identity-art svg{display:block;width:100%;height:100%;color:var(--accent)}
+    .identity-art .ring-spin{transform-origin:160px 150px;animation:ag-spin 25s linear infinite}
+    .identity-art .ring-reverse{transform-origin:160px 150px;animation:ag-spin 19s linear infinite reverse}
+    .identity-art .core-pulse{transform-origin:160px 150px;animation:ag-pulse 4s ease-in-out infinite}
+    .identity-art .ag-mark{fill:var(--text);font:800 70px system-ui,sans-serif;letter-spacing:-6px}
+    .identity-art .ag-dot{fill:var(--accent)}
+    .identity-art .ag-label{fill:var(--muted);font:600 8px system-ui,sans-serif;letter-spacing:1.5px}
+    .motion-toggle{display:block;margin:10px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:.76rem;padding:6px 12px}
+    .identity-art[data-paused] .ring-spin,.identity-art[data-paused] .ring-reverse,.identity-art[data-paused] .core-pulse{animation-play-state:paused}
+    @keyframes ag-spin{to{transform:rotate(360deg)}}
+    @keyframes ag-pulse{0%,100%{opacity:.3;transform:scale(.96)}50%{opacity:.65;transform:scale(1.04)}}
+    @media(prefers-reduced-motion:reduce){.identity-art .ring-spin,.identity-art .ring-reverse,.identity-art .core-pulse{animation:none}.motion-toggle{display:none!important}}
+    .skill-card ul{padding-left:18px;color:var(--muted);margin:12px 0 0;font-size:.94rem}
+    .skill-card li+li{margin-top:5px}
+    .experience-layout{display:grid;gap:20px}
+    .experience-layout .timeline{margin-bottom:0}
+    .experience-layout .timeline h4{font-size:1rem;color:var(--text);margin:24px 0 8px}
+    .experience-layout .timeline h4+ul{margin-top:0}
+    .experience-layout .career-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stack-group+.stack-group{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+    .stack-group h4{margin:0;font-size:.9rem;color:var(--text)}
+    .stack-group .tags{margin-top:9px}
+    @media(max-width:620px){.experience-layout .career-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#inicio">Saltar al contenido</a>
@@ -41,11 +69,19 @@
       </div>
       <div class="hero-visual">
         <div class="identity-card">
-          <div class="identity-art" aria-hidden="true">
-            <span class="identity-orbit orbit-one"></span><span class="identity-orbit orbit-two"></span>
-            <span class="identity-mark">AG<span>.</span></span>
-            <span class="identity-code">01 / AI &amp; ENGINEERING</span>
+          <div class="identity-art" id="identity-art" aria-hidden="true">
+            <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <defs><pattern id="ag-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-opacity=".10" stroke-width=".7"/></pattern></defs>
+              <rect width="320" height="320" fill="url(#ag-grid)"/>
+              <g fill="none" stroke="currentColor"><circle cx="160" cy="150" r="132" opacity=".18"/><circle cx="160" cy="150" r="106" opacity=".22"/><circle class="core-pulse" cx="160" cy="150" r="73" stroke-width="2" opacity=".35"/>
+              <path d="M160 18V42M160 258V282M28 150H52M268 150H292" opacity=".35"/>
+              <g class="ring-spin"><circle cx="160" cy="150" r="119" stroke-dasharray="38 16 4 25" opacity=".62"/><circle cx="160" cy="31" r="5" fill="currentColor" stroke="none"/><circle cx="279" cy="150" r="3" fill="currentColor" stroke="none"/></g>
+              <g class="ring-reverse"><circle cx="160" cy="150" r="89" stroke-dasharray="5 11" opacity=".45"/><circle cx="71" cy="150" r="4" fill="currentColor" stroke="none"/><circle cx="160" cy="239" r="3" fill="currentColor" stroke="none"/></g></g>
+              <text class="ag-mark" x="157" y="174" text-anchor="middle">AG<tspan class="ag-dot">.</tspan></text>
+              <text class="ag-label" x="160" y="302" text-anchor="middle">AI / ENGINEERING / AUTOMATION</text>
+            </svg>
           </div>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pausar animación</button>
           <div class="portrait-caption"><span class="status-dot"></span><div><strong>Enfoque actual</strong><small>IA aplicada · Automatización · Gestión TI</small></div></div>
         </div>
         <div class="visual-label" aria-hidden="true">ENGINEERING / AI / INNOVATION</div>
@@ -55,9 +91,9 @@
       <div class="section-head"><span class="kicker">01 / Perfil</span><h2>Sobre mí</h2></div>
       <div class="about-grid">
         <div class="panel about-copy">
-          <p>Soy ingeniero en Sistemas Computacionales egresado de la Universidad de Guanajuato, con experiencia en desarrollo full-stack, administración de nuevas tecnologías y gestión de proyectos TI.</p>
+          <p>Soy ingeniero en Sistemas Computacionales titulado por la Universidad de Guanajuato, con experiencia en desarrollo full-stack, gestión integral de proyectos TI, análisis de negocio e integración de plataformas empresariales. Mi trayectoria en el sector asegurador me ha permitido conectar la ingeniería de software con la transformación digital.</p>
           <p>Actualmente trabajo en <strong>HDI Seguros</strong>, con un enfoque cada vez más orientado a la inteligencia artificial, la evaluación de soluciones tecnológicas y la automatización de procesos. Me interesa conectar las capacidades de IA con necesidades reales del negocio, considerando la calidad, la seguridad y la viabilidad de su adopción.</p>
-          <p>Combino una perspectiva técnica con la coordinación de iniciativas, la mejora continua y el trabajo colaborativo.</p>
+          <p>Combino una perspectiva técnica con la coordinación de iniciativas, proveedores y equipos multidisciplinarios: desde el levantamiento de requerimientos y la evaluación de alternativas hasta la integración, validación, puesta en producción y adopción de soluciones. Mi objetivo es impulsar tecnología útil, segura y alineada a las necesidades del negocio.</p>
         </div>
         <div class="panel facts">
           <div><span>Formación</span><strong>Ingeniería en Sistemas Computacionales</strong></div>
@@ -68,29 +104,46 @@
       </div>
     </section>
     <section class="shell section" id="skills">
-      <div class="section-head"><span class="kicker">02 / Competencias</span><h2>Especialidades</h2><p>Una combinación de ingeniería, inteligencia artificial y gestión tecnológica.</p></div>
+      <div class="section-head"><span class="kicker">02 / Competencias</span><h2>Especialidades</h2><p>Experiencia técnica, gestión de proyectos, consultoría y un enfoque actual en la aplicación responsable de inteligencia artificial.</p></div>
       <div class="cards">
-        <article class="panel skill-card"><span class="card-index">01</span><h3>Inteligencia artificial aplicada</h3><p>Evaluación de modelos y herramientas de IA, asistentes conversacionales, integración de soluciones y criterios de calidad y seguridad.</p><div class="tags"><span>LLM</span><span>IA generativa</span><span>Evaluación</span><span>Guardrails</span></div></article>
-        <article class="panel skill-card"><span class="card-index">02</span><h3>Automatización e integración</h3><p>Diseño de flujos, integración mediante APIs, análisis de procesos y exploración de oportunidades de automatización.</p><div class="tags"><span>Python</span><span>APIs</span><span>JSON</span><span>Workflows</span></div></article>
-        <article class="panel skill-card"><span class="card-index">03</span><h3>Desarrollo full-stack</h3><p>Construcción de aplicaciones web y móviles, servicios backend y sistemas con bases de datos.</p><div class="tags"><span>Django</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML / CSS</span></div></article>
-        <article class="panel skill-card"><span class="card-index">04</span><h3>Gestión de proyectos TI</h3><p>Evaluación tecnológica, levantamiento de requerimientos, planificación, seguimiento y colaboración con equipos multidisciplinarios.</p><div class="tags"><span>Scrum</span><span>Gestión TI</span><span>Innovación</span><span>Mejora continua</span></div></article>
+        <article class="panel skill-card"><span class="card-index">01</span><h3>Inteligencia artificial aplicada</h3><p>Evaluación y adopción de soluciones de IA generativa en contextos empresariales.</p><ul><li>Análisis de modelos de lenguaje (LLM), capacidades y casos de uso.</li><li>Evaluación de respuestas, criterios de calidad, seguridad y controles (guardrails).</li><li>Análisis de viabilidad, integración con plataformas y riesgos de adopción.</li></ul><div class="tags"><span>LLM</span><span>IA generativa</span><span>Guardrails</span><span>Evaluación</span></div></article>
+        <article class="panel skill-card"><span class="card-index">02</span><h3>IA conversacional y automatización</h3><p>Análisis de experiencias de atención y diseño de oportunidades de mejora mediante automatización.</p><ul><li>Evaluación de chatbots, voicebots y flujos de transferencia a asesores.</li><li>Identificación de fallos conversacionales, abandonos y oportunidades de mejora.</li><li>Análisis de indicadores de desempeño, flujos y tareas repetitivas.</li></ul><div class="tags"><span>Voicebots</span><span>Chatbots</span><span>Análisis de conversaciones</span><span>Workflows</span></div></article>
+        <article class="panel skill-card"><span class="card-index">03</span><h3>Gestión integral de proyectos TI</h3><p>Coordinación de soluciones tecnológicas desde el requerimiento hasta producción.</p><ul><li>Planeación de alcance, cronogramas, riesgos, dependencias y entregables.</li><li>Coordinación entre negocio, desarrollo, infraestructura y stakeholders.</li><li>Seguimiento de implementación, adopción y mejora continua.</li></ul><div class="tags"><span>Project Management</span><span>Scrum</span><span>Stakeholders</span><span>Risk Management</span></div></article>
+        <article class="panel skill-card"><span class="card-index">04</span><h3>Consultoría tecnológica y análisis de negocio</h3><p>Traducción de necesidades de negocio en soluciones viables.</p><ul><li>Levantamiento de requerimientos funcionales y técnicos; diagramas de flujo.</li><li>Evaluación de proveedores nacionales e internacionales mediante RFI y comparativos.</li><li>Diseño de PoC, casos de negocio y documentación ejecutiva.</li></ul><div class="tags"><span>Business Analysis</span><span>RFI</span><span>PoC</span><span>Business Case</span></div></article>
+        <article class="panel skill-card"><span class="card-index">05</span><h3>Integración de sistemas y APIs</h3><p>Diseño, administración y pruebas de integraciones entre plataformas empresariales.</p><ul><li>APIs REST, intercambio de información JSON y prototipos con servicios externos.</li><li>Validación de flujos, pruebas de integración y seguimiento de incidencias.</li><li>Experiencia con autenticación e integración de plataformas.</li></ul><div class="tags"><span>REST APIs</span><span>Postman</span><span>JSON</span><span>Keycloak</span><span>OAuth/OIDC</span></div></article>
+        <article class="panel skill-card"><span class="card-index">06</span><h3>Desarrollo full-stack</h3><p>Experiencia en aplicaciones web, móviles y componentes reutilizables.</p><ul><li>Backend con Python, Django y bases de datos relacionales.</li><li>Frontend con React, Material UI, JavaScript, HTML y CSS.</li><li>Aplicaciones móviles con React Native y Strapi; microfrontends.</li></ul><div class="tags"><span>Python</span><span>Django</span><span>React</span><span>React Native</span><span>MUI</span></div></article>
+        <article class="panel skill-card"><span class="card-index">07</span><h3>Cloud, arquitectura y datos</h3><p>Experiencia técnica y conocimientos aplicados a entornos de software e integración.</p><ul><li>Contenedores, Linux y servicios cloud.</li><li>Bases de datos SQL y NoSQL; gestión e intercambio de información.</li><li>Conocimientos de arquitectura de microfrontends, autenticación y acceso.</li></ul><div class="tags"><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Linux</span><span>PostgreSQL</span><span>MongoDB</span></div></article>
+        <article class="panel skill-card"><span class="card-index">08</span><h3>Calidad, adopción y transformación digital</h3><p>Acompañamiento de la implementación tecnológica y de la experiencia del usuario.</p><ul><li>Planeación de pruebas funcionales y de aceptación (UAT).</li><li>Documentación, capacitación, gestión del cambio y seguimiento posterior a producción.</li><li>Evaluación de soluciones de atención, digitalización y comunicación empresarial.</li></ul><div class="tags"><span>UAT</span><span>QA funcional</span><span>Gestión del cambio</span><span>Transformación digital</span></div></article>
       </div>
-      <div class="panel stack"><h3>Stack tecnológico</h3><div class="tags"><span>Python</span><span>Django</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Java</span><span>PHP</span><span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Linux</span><span>Git</span></div></div>
+      <div class="panel stack"><h3>Stack tecnológico y herramientas</h3><div class="stack-group"><h4>Desarrollo y arquitectura</h4><div class="tags"><span>Python</span><span>Django</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Material UI</span><span>Strapi</span><span>Microfrontends</span><span>PHP</span><span>C++</span><span>Java</span></div></div><div class="stack-group"><h4>Integración y seguridad</h4><div class="tags"><span>REST APIs</span><span>JSON</span><span>Postman</span><span>API Testing</span><span>Keycloak</span><span>OAuth/OIDC</span></div></div><div class="stack-group"><h4>Cloud y datos</h4><div class="tags"><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>AWS S3</span><span>Linux</span><span>Git</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></div></div><div class="stack-group"><h4>Plataformas empresariales</h4><div class="tags"><span>Dynamics 365</span><span>Genesys Cloud</span><span>OCR</span><span>WhatsApp Business</span></div></div><div class="stack-group"><h4>Gestión y calidad</h4><div class="tags"><span>Scrum</span><span>RFI</span><span>PoC</span><span>UAT</span><span>Business Case</span><span>Documentación técnica</span><span>Office</span></div></div></div>
     </section>
     <section class="shell section" id="curriculum">
-      <div class="section-head"><span class="kicker">03 / Trayectoria</span><h2>Experiencia y formación</h2><div class="actions"><a class="button secondary" href="src/resources/CV.pdf" download="CV-Adolfo-Gutierrez.pdf">Descargar CV (PDF) <span aria-hidden="true">↓</span></a></div></div>
-      <div class="career-grid">
-        <div>
-          <h3 class="column-heading">Experiencia profesional</h3>
-          <article class="panel timeline current"><span class="date">2023 — Actualidad</span><h3>Administrador de Nuevas Tecnologías</h3><p class="company">HDI Seguros <span>· Enfoque en IA</span></p><p>Adopción y evaluación de soluciones tecnológicas, gestión de iniciativas y evolución hacia aplicaciones de inteligencia artificial y automatización.</p>
-            <ul><li>Evaluación de herramientas de IA y oportunidades de integración.</li><li>Análisis de necesidades y alternativas tecnológicas para mejorar procesos.</li><li>Seguimiento de iniciativas, colaboración con equipos y consideración de calidad, seguridad y riesgos.</li></ul>
-          </article>
-          <article class="panel timeline"><span class="date">2022 — 2023</span><h3>Full-Stack Developer</h3><p class="company">SICAPVIP</p><p>Desarrollo de soluciones empresariales para comercio electrónico y gestión operativa.</p><ul><li>Aplicación móvil de e-commerce con React Native y Strapi.</li><li>Plataforma web de gestión de productos, ventas, compras e inventario con Python, Django y PostgreSQL.</li></ul></article>
-        </div>
-        <div>
-          <h3 class="column-heading">Formación académica</h3>
-          <article class="panel timeline"><span class="date">2016 — 2021</span><h3>Ingeniería en Sistemas Computacionales</h3><p class="company">Universidad de Guanajuato</p><p>Formación en programación, sistemas informáticos y desarrollo de soluciones tecnológicas.</p></article>
-          <article class="panel timeline"><span class="date">2013 — 2016</span><h3>Preparatoria · Formación técnica</h3><p class="company">Colegio El Buen Consejo</p><p>Formación técnica en secretariado ejecutivo.</p></article>
+      <div class="section-head"><span class="kicker">03 / Trayectoria</span><h2>Experiencia y formación</h2><p>Del desarrollo de software a la gestión de proyectos tecnológicos, integración empresarial e inteligencia artificial aplicada.</p><div class="actions"><a class="button secondary" href="src/resources/CV.pdf" download="CV-Adolfo-Gutierrez.pdf">Descargar CV (PDF) <span aria-hidden="true">↓</span></a></div></div>
+      <div class="experience-layout">
+        <h3>Experiencia profesional</h3>
+        <article class="panel timeline current">
+          <span class="date">2023 — Actualidad</span><h3>Administrador de Nuevas Tecnologías · IT Project Management e Integraciones</h3><p class="company">HDI Seguros (Eprocess) <span>· Enfoque actual en IA</span></p>
+          <p>Gestión end-to-end de proyectos de transformación digital e integración tecnológica en el sector asegurador, desde el análisis de necesidades hasta la puesta en producción y el seguimiento posterior. Actualmente, con mayor enfoque en evaluación, adopción e integración de inteligencia artificial.</p>
+          <h4>Inteligencia artificial y automatización · enfoque actual</h4>
+          <ul><li>Evaluación técnica y funcional de plataformas de IA generativa y capacidades de modelos de lenguaje.</li><li>Análisis de controles de seguridad y calidad de IA, incluidos guardrails, criterios de protección de información y evaluación de respuestas.</li><li>Análisis de conversaciones de voicebots y asistentes, identificando patrones de fallo, transferencias, abandonos y oportunidades de optimización.</li><li>Identificación de casos de uso, necesidades de integración y oportunidades de automatizar procesos, con atención al impacto operativo y la experiencia del usuario.</li></ul>
+          <h4>Gestión de proyectos, transformación digital y proveedores</h4>
+          <ul><li>Administración integral de proyectos: requerimientos, diseño, desarrollo, pruebas, liberación y seguimiento posterior.</li><li>Coordinación técnica entre negocio, desarrollo, infraestructura, proveedores y stakeholders; seguimiento de alcance, cronogramas, riesgos, dependencias y entregables bajo Scrum.</li><li>Evaluación de plataformas y proveedores nacionales e internacionales mediante RFI, análisis técnico-funcional, comparativos y casos de negocio.</li><li>Preparación de documentación funcional, técnica y ejecutiva para apoyar decisiones, incluidas presentaciones, diagramas de flujo y requerimientos.</li></ul>
+          <h4>Desarrollo, arquitectura e integración</h4>
+          <ul><li>Diseño, administración e integración de APIs REST entre sistemas empresariales y proveedores externos de servicios.</li><li>Participación en desarrollo y maquetación de aplicaciones web y microfrontends con React y Material UI, mediante componentes responsivos y reutilizables.</li><li>Construcción de prototipos funcionales y PoC con APIs externas para validar soluciones antes de su implementación.</li><li>Participación en iniciativas de comunicación digital, experiencia del cliente y modernización de plataformas empresariales.</li></ul>
+          <h4>Calidad, implementación y adopción</h4>
+          <ul><li>Planeación y ejecución de pruebas funcionales, integración y aceptación de usuario (UAT), con seguimiento de hallazgos previos a liberación.</li><li>Capacitación y acompañamiento de usuarios, gestión del cambio y monitoreo de adopción, desempeño e indicadores.</li><li>Participación en iniciativas orientadas a ampliar la cobertura de atención, mejorar la oportunidad del contacto y elevar la experiencia de usuarios.</li></ul>
+          <div class="tags"><span>IA aplicada</span><span>IT Project Management</span><span>REST APIs</span><span>Microfrontends</span><span>RFI / PoC</span><span>UAT</span><span>Scrum</span></div>
+        </article>
+        <article class="panel timeline">
+          <span class="date">2022 — 2023</span><h3>Desarrollador de Software · Full-Stack Developer</h3><p class="company">SICAPVIP Servicios Empresariales</p><p>Desarrollo de soluciones web y móviles para comercio electrónico y administración empresarial, desde la lógica de negocio y manejo de datos hasta la integración de interfaces.</p>
+          <h4>Aplicaciones móviles</h4><ul><li>Desarrollo de una aplicación de e-commerce con React Native y Strapi, incluyendo gestión de productos, inventario, compras y panel administrativo.</li></ul>
+          <h4>Plataformas web empresariales</h4><ul><li>Desarrollo de módulos de inventario, compras, ventas, contabilidad, capital humano y administración de sucursales con Python y Django.</li><li>Implementación de funcionalidades backend, lógica de negocio y persistencia de datos en PostgreSQL.</li><li>Integración de componentes frontend y backend, con estructuras JSON para el intercambio de información entre servicios.</li></ul>
+          <div class="tags"><span>Python</span><span>Django</span><span>React Native</span><span>Strapi</span><span>PostgreSQL</span><span>JSON</span></div>
+        </article>
+        <h3>Formación académica e idiomas</h3>
+        <div class="career-grid">
+          <article class="panel timeline"><span class="date">2016 — 2022</span><h3>Ingeniería en Sistemas Computacionales · Titulado</h3><p class="company">Universidad de Guanajuato · Yuriria</p><p>Formación profesional en programación, sistemas informáticos y desarrollo de soluciones tecnológicas. Título y cédula profesional.</p></article>
+          <article class="panel timeline"><span class="date">2013 — 2016</span><h3>Preparatoria · Formación técnica</h3><p class="company">Colegio El Buen Consejo</p><p>Formación técnica en secretariado ejecutivo.</p><h4>Idiomas</h4><ul><li>Español: nativo.</li><li>Inglés: intermedio.</li></ul></article>
         </div>
       </div>
     </section>
@@ -127,6 +180,16 @@
       };
       update();
       button.hidden = false;
+      const motion = document.getElementById('motion-toggle');
+      const art = document.getElementById('identity-art');
+      if (motion && art) {
+        motion.hidden = false;
+        motion.addEventListener('click', () => {
+          const paused = art.toggleAttribute('data-paused');
+          motion.setAttribute('aria-pressed', String(paused));
+          motion.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+        });
+      }
       button.addEventListener('click', () => {
         chosen = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('ag-portfolio-theme', chosen); } catch (_) {}
