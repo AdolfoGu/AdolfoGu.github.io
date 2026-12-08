@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const origin = 'http://127.0.0.1:8765';
 const browser = await chromium.launch({headless:true});
@@ -18,6 +19,9 @@ try {
       try {
         await context.route('**/*', route => {
           const u = new URL(route.request().url());
+          if (u.href==='https://raw.githubusercontent.com/AdolfoGu/AdolfoGu/profile-stats/statistics-light.svg') {
+            return route.fulfill({status:200,contentType:'image/svg+xml',headers:{'Access-Control-Allow-Origin':'*'},body:'<svg xmlns="http://www.w3.org/2000/svg"><text>Public repositories</text><text>321</text><text>Original public projects (excl. profile)</text><text>123</text><text>Stars on public repositories</text><text>45</text><text>Forks of public repositories</text><text>6</text><text>Updated 2026-12-08</text></svg>'});
+          }
           return u.origin===origin ? route.continue() : route.abort();
         });
         const page=await context.newPage();
@@ -36,6 +40,7 @@ try {
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
         assert.equal(overflow,false,'horizontal page overflow');
         if(item.home) {
+          await page.waitForFunction(()=>document.querySelector('[data-stat="0"]')?.textContent==='321');
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main-content');
           const theme=page.locator('#theme-toggle');
@@ -54,7 +59,26 @@ try {
           assert.equal(await motion.isVisible(),false,'motion toggle hidden when OS requests reduced motion');
           assert.equal(await page.locator('.identity-art .ring-spin').first().evaluate(el=>getComputedStyle(el).animationName),'none');
         }
-        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        // Execute the trusted test library via the browser automation context, not a page script tag.
+        // Keep the site's actual CSP enabled and separately test its enforcement below.
+        await page.evaluate(readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'));
+        if (!item.home) {
+          await page.evaluate(()=>{window.print=()=>{window.__printInvoked=true;};});
+          await page.locator('#print-cv').click();
+          assert.equal(await page.evaluate(()=>window.__printInvoked),true,'CV print handler works under CSP');
+        }
+        const blocked=await page.evaluate(async()=>{
+          const violation=new Promise(resolve=>{
+            document.addEventListener('securitypolicyviolation',event=>resolve(event.blockedURI==='inline'),{once:true});
+            setTimeout(()=>resolve(false),1500);
+          });
+          const script=document.createElement('script');
+          script.textContent='window.__unexpectedInlineExecution=true';
+          document.head.appendChild(script);
+          script.remove();
+          return (await violation) && !window.__unexpectedInlineExecution;
+        });
+        assert.equal(blocked,true,'CSP must block unauthorized inline scripts');
         const result=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
         const issues=result.violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.length,targets:v.nodes.map(n=>n.target)}));
         console.log(JSON.stringify({path:item.path,width:viewport.width,accessibility:issues,incomplete:result.incomplete.length}));
@@ -62,7 +86,7 @@ try {
         assert.deepEqual(errors,[],'uncaught JavaScript errors');
         if(item.home) {
           await page.locator('#language-alt').click();
-          await page.waitForURL(origin+(item.lang==='es'?'/en/':'/'));
+          await page.waitForURL(url=>url.origin===origin && url.pathname===(item.lang==='es'?'/en/':'/'));
           assert.equal(await page.locator('html').getAttribute('lang'),item.lang==='es'?'en':'es');
         }
       } catch(error) {
