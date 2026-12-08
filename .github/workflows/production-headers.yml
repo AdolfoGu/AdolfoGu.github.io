@@ -1,0 +1,54 @@
+name: Production security header audit
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/production-headers.yml'
+  schedule:
+    - cron: '19 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headers:
+    name: Read-only HTTPS header verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public portfolio headers without sending credentials
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import ssl
+          from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener, HTTPSHandler
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = build_opener(NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
+          origin = "https://adolfogu.github.io"
+          paths = ["/", "/en/", "/cv.html", "/en/cv.html"]
+          names = ["Strict-Transport-Security", "Content-Security-Policy",
+                   "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy",
+                   "Permissions-Policy", "Cross-Origin-Embedder-Policy",
+                   "Cross-Origin-Opener-Policy", "Cache-Control", "Server"]
+          for path in paths:
+              request = Request(origin + path, method="HEAD", headers={"User-Agent":"Portfolio-Security-Header-Audit/1.0"})
+              with opener.open(request, timeout=15) as response:
+                  if response.status != 200:
+                      raise SystemExit("Unexpected HTTP status on " + path)
+                  result = {name: bool(response.headers.get(name)) for name in names}
+                  csp = response.headers.get("Content-Security-Policy", "")
+                  result["frame-ancestors-directive-present"] = any(
+                      directive.strip().split(" ", 1)[0].lower() == "frame-ancestors"
+                      for directive in csp.split(";")
+                  )
+                  print(json.dumps({"path":path,"status":response.status,
+                                    "headers_present":result}, sort_keys=True))
+          print("Header presence only; policy effectiveness and missing headers require review.")
+          PY
