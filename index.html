@@ -1,344 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-        integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Portafolio</title>
-    <link rel="stylesheet" href="src/styles/estilo.css">
-    <link rel="icon" href="src/img/logo.png" </head>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adolfo Gutiérrez, ingeniero en Sistemas Computacionales. Inteligencia artificial, automatización, gestión de proyectos TI y desarrollo de software en León, México.">
+  <meta name="theme-color" content="#101827">
+  <meta property="og:title" content="Adolfo Gutiérrez | IA, automatización y tecnología">
+  <meta property="og:description" content="Portafolio profesional de ingeniería de software, inteligencia artificial y gestión de proyectos tecnológicos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adolfogu.github.io/">
+  <title>Adolfo Gutiérrez | IA, automatización y tecnología</title>
+  <link rel="icon" href="src/img/logo.png">
+  <link rel="stylesheet" href="src/styles/portfolio-v2.css">
+</head>
 <body>
-    <!-- MENU ENCABEZADO -->
-    <div class="contenedor-header">
-        <header>
-            <div class="logo">
-                <a href="/index.html">Adolfo</a>
-            </div>
-            <nav id="nav">
-                <ul>
-                    <li><a href="#inicio" onclick="seleccionar()">INICIO</a></li>
-                    <li><a href="#sobremi" onclick="seleccionar()">SOBRE MI</a></li>
-                    <li><a href="#skills" onclick="seleccionar()">SKILLS</a></li>
-                    <li><a href="#curriculum" onclick="seleccionar()">CURRICULUM</a></li>
-                </ul>
-            </nav>
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </header>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="header">
+    <div class="shell nav">
+      <a class="brand" href="#inicio" aria-label="Adolfo Gutiérrez, inicio"><span class="monogram">AG</span><span>Adolfo<span class="accent">.</span></span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#sobremi">Sobre mí</a><a href="#skills">Especialidades</a><a href="#curriculum">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" hidden>☀</button>
     </div>
-    <!-- SECCION INICIO -->
-    <section id="inicio" class="inicio">
-        <div class="contenido-banner">
-            <div class="contenedor-img">
-                <img src="src/img/1.jpg" alt="">
-            </div>
-            <h1>Adolfo Gutiérrez</h1>
-            <h2>Ingeniero en Sistemas Computacionales</h2>
-            <div class="redes">
-                <a href="https://www.facebook.com/AdolfoGG04" target="_blank"><i
-                        class="fa-brands fa-facebook-f"></i></a>
-                <!-- <a href="https://twitter.com/AdolfoGG04_" target="_blank"><i class="fa-brands fa-twitter"></i></a> -->
-                <a href="https://www.instagram.com/adolfogg04/" target="_blank"><i
-                        class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/adolfo-guti%C3%A9rrez/" target="_blank"><i
-                        class="fa-brands fa-linkedin-in"></i></a>
-                <a href="mailto:adolfo.gutierrez@eprocess.com.mx"><i class="fa-solid fa-envelope"></i></a>
-            </div>
+  </header>
+  <main id="inicio">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> HDI Seguros · Tecnología e IA</p>
+        <h1 id="hero-title">Adolfo<br>Gutiérrez<span class="accent">.</span></h1>
+        <p class="hero-role">Ingeniería de software <span>+</span> Inteligencia artificial</p>
+        <p class="lead">Conecto la tecnología con las necesidades del negocio para desarrollar soluciones, automatizar procesos e impulsar la adopción de inteligencia artificial.</p>
+        <div class="actions">
+          <a class="button primary" href="#curriculum">Conoce mi experiencia <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://github.com/AdolfoGu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/adolfo-guti%C3%A9rrez/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
+        <p class="location">León, Guanajuato · México</p>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-card">
+          <img src="src/img/1.jpg" alt="Retrato de Adolfo Gutiérrez" width="480" height="480" fetchpriority="high">
+          <div class="portrait-caption"><span class="status-dot"></span><div><strong>Enfoque actual</strong><small>IA aplicada · Automatización · Gestión TI</small></div></div>
+        </div>
+        <div class="visual-label" aria-hidden="true">ENGINEERING / AI / INNOVATION</div>
+      </div>
     </section>
-
-    <!-- SECCION SOBRE MI -->
-    <section id="sobremi" class="sobremi">
-        <div class="contenido-seccion">
-            <h2>Sobre Mí</h2>
-            <p><span>Hola, soy Adolfo Gutierrez.</span> Ingeniero en Sistemas Computacionales egresado de la Universidad
-                de Guanajuato, apasionado por la programación y dedicado al crecimiento profesional. Actualmente, formo
-                parte del equipo en <span>HDI Seguros</span>, donde aplico mis conocimientos y habilidades para
-                contribuir al éxito
-                de la empresa y seguir evolucionando en el ámbito tecnológico</p>
-            <div class="fila">
-                <!-- datos personales -->
-                <div class="col">
-                    <h3>Datos Personales</h3>
-                    <ul>
-                        <li>
-                            <strong>Cumpleaños</strong>
-                            04-10-1997
-                        </li>
-                        <li>
-                            <strong>Email</strong>
-                            adolfo.gutierrez@eprocess.com.mx
-                        </li>
-                        <li>
-                            <strong>Cargo</strong>
-                            <span>ADMINISTRADOR DE NUEVAS TECNOLOGÍAS</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- intereses -->
-                <div class="col">
-                    <h3>Intereses</h3>
-                    <div class="contenedor-intereses">
-                        <div class="interes">
-                            <i class="fa-solid fa-gamepad"></i>
-                            <span>JUEGOS</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-headphones"></i>
-                            <span>MUSICA</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-code"></i>
-                            <span>PROGRAMAR</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                            <span>APRENDER</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-person-hiking"></i>
-                            <span>DEPORTE</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-book"></i>
-                            <span>LEER</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-microchip"></i>
-                            <span>TECNOLOGIA</span>
-                        </div>
-                        <div class="interes">
-                            <i class="fa-solid fa-camera"></i>
-                            <span>FOTOS</span>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <button>
-                <a href="src/resources/CV.pdf" download="CV Adolfo Gutierrez"
-                    style="text-decoration:none;color:#ffffff;">Descargar
-                    CV <i class="fa-solid fa-download"></i></a>
-                <span class="overlay"></span>
-            </button>
+    <section class="shell section" id="sobremi">
+      <div class="section-head"><span class="kicker">01 / Perfil</span><h2>Sobre mí</h2></div>
+      <div class="about-grid">
+        <div class="panel about-copy">
+          <p>Soy ingeniero en Sistemas Computacionales egresado de la Universidad de Guanajuato, con experiencia en desarrollo full-stack, administración de nuevas tecnologías y gestión de proyectos TI.</p>
+          <p>Actualmente trabajo en <strong>HDI Seguros</strong>, con un enfoque cada vez más orientado a la inteligencia artificial, la evaluación de soluciones tecnológicas y la automatización de procesos. Me interesa conectar las capacidades de IA con necesidades reales del negocio, considerando la calidad, la seguridad y la viabilidad de su adopción.</p>
+          <p>Combino una perspectiva técnica con la coordinación de iniciativas, la mejora continua y el trabajo colaborativo.</p>
         </div>
+        <div class="panel facts">
+          <div><span>Formación</span><strong>Ingeniería en Sistemas Computacionales</strong></div>
+          <div><span>Organización actual</span><strong>HDI Seguros</strong></div>
+          <div><span>Enfoque profesional</span><strong>Inteligencia artificial y automatización</strong></div>
+          <div><span>Ubicación</span><strong>León, Guanajuato, México</strong></div>
+        </div>
+      </div>
     </section>
-
-    <!-- SECCION SKILLS -->
-    <section class="skills" id="skills">
-        <div class="contenido-seccion">
-            <h2>Skills</h2>
-            <div class="fila">
-                <!-- Technical Skill -->
-                <div class="col">
-                    <h3>Technical Skills</h3>
-                    <div class="skill">
-                        <span>Python</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>90%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>HTML & CSS</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>100%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Java</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>80%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>React</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>75%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>PHP</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>95%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>SQL</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>90%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Professional Skills -->
-                <div class="col">
-                    <h3>Professional Skills</h3>
-                    <div class="skill">
-                        <span>Comunicación</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>90%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Trabajo en Equipo</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>95%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Creatividad</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>99%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Dedicación</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>90%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Proyect Management</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>94%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <span>Puntualidad</span>
-                        <div class="barra-skill">
-                            <div class="progreso">
-                                <span>100%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="shell section" id="skills">
+      <div class="section-head"><span class="kicker">02 / Competencias</span><h2>Especialidades</h2><p>Una combinación de ingeniería, inteligencia artificial y gestión tecnológica.</p></div>
+      <div class="cards">
+        <article class="panel skill-card"><span class="card-index">01</span><h3>Inteligencia artificial aplicada</h3><p>Evaluación de modelos y herramientas de IA, asistentes conversacionales, integración de soluciones y criterios de calidad y seguridad.</p><div class="tags"><span>LLM</span><span>IA generativa</span><span>Evaluación</span><span>Guardrails</span></div></article>
+        <article class="panel skill-card"><span class="card-index">02</span><h3>Automatización e integración</h3><p>Diseño de flujos, integración mediante APIs, análisis de procesos y exploración de oportunidades de automatización.</p><div class="tags"><span>Python</span><span>APIs</span><span>JSON</span><span>Workflows</span></div></article>
+        <article class="panel skill-card"><span class="card-index">03</span><h3>Desarrollo full-stack</h3><p>Construcción de aplicaciones web y móviles, servicios backend y sistemas con bases de datos.</p><div class="tags"><span>Django</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML / CSS</span></div></article>
+        <article class="panel skill-card"><span class="card-index">04</span><h3>Gestión de proyectos TI</h3><p>Evaluación tecnológica, levantamiento de requerimientos, planificación, seguimiento y colaboración con equipos multidisciplinarios.</p><div class="tags"><span>Scrum</span><span>Gestión TI</span><span>Innovación</span><span>Mejora continua</span></div></article>
+      </div>
+      <div class="panel stack"><h3>Stack tecnológico</h3><div class="tags"><span>Python</span><span>Django</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Java</span><span>PHP</span><span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Linux</span><span>Git</span></div></div>
     </section>
-
-    <!-- SECCION CURRICULUM -->
-    <section id="curriculum" class="curriculum">
-        <div class="contenido-seccion">
-            <h2>Curriculum</h2>
-            <div class="fila">
-                <div class="col izquierda">
-                    <h3>Educación</h3>
-                    <div class="item izq">
-                        <h4>Preparatoria</h4>
-                        <span class="casa">Colegio El Buen Consejo</span>
-                        <span class="fecha">2013 - 2016</span>
-                        <p>Estudié en el Colegio El Buen Consejo y obtuve un título técnico en secretariado ejecutivo.
-                            Durante mi educación, desarrollé habilidades clave como la responsabilidad y la puntualidad,
-                            que me han ayudado a ser una persona confiable y organizada en mi vida personal y
-                            profesional.</p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
-                        </div>
-                    </div>
-                    <div class="item izq">
-                        <h4>Universidad</h4>
-                        <span class="casa">Universidad de Guanajuato</span>
-                        <span class="fecha">2016 - 2021</span>
-                        <p>Estudié en la Universidad de Guanajuato, donde obtuve una licenciatura en Ingeniería en
-                            Sistemas Computacionales. Esta formación me proporcionó una amplia gama de conocimientos y
-                            habilidades relacionadas con sistemas informáticos, programación y tecnología, preparándome
-                            para una carrera en el campo de la informática.</p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col derecha">
-                    <h3>Experiencia de trabajo</h3>
-                    <div class="item der">
-                        <h4>FullStack Developer</h4>
-                        <span class="casa">SICAPVIP</span>
-                        <span class="fecha">2022 - 2023</span>
-                        <p>Desarrolle dos aplicaciones en diferentes plataformas para atender diversas
-                            necesidades empresariales. La primera es una aplicación móvil diseñada para E-commerce
-                            utilizando React Native y Strapi. Ofrece un panel de control, un sistema de compras y
-                            un sistema de inventario para una experiencia de compra fluida y eficiente.
-
-                            La segunda aplicación es una plataforma web que se enfoca en la gestión integral de
-                            productos, ventas, compras, contabilidad, recursos humanos y la administración de múltiples
-                            sucursales. Esta aplicación web se ha construido con tecnologías como Python utilizando el
-                            framework de Django, junto con Postgresql y JSON para brindar una amplia gama de
-                            herramientas de gestión empresarial.</p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
-                        </div>
-                    </div>
-                    <div class="item der">
-                        <h4>Administrador de Nuevas Tecnologias</h4>
-                        <span class="casa">HDI Seguros</span>
-                        <span class="fecha">2023 - Actualmente</span>
-                        <p>Como Administrador de Nuevas Tecnologías, mi trabajo implica liderar la adopción y gestión de
-                            soluciones tecnológicas innovadoras en nuestra organización. Evaluó constantemente nuevas
-                            herramientas y tecnologías, identificando aquellas que pueden mejorar nuestra eficiencia y
-                            competitividad. Planifico su implementación, asegurando que los proyectos se ejecuten de
-                            manera efectiva y dentro del presupuesto.
-
-                            Además, parte de mi rol es capacitar a nuestro equipo en el uso de estas nuevas tecnologías
-                            y garantizar la seguridad de nuestros sistemas y datos. Estoy siempre atento a las últimas
-                            tendencias tecnológicas, evaluando su relevancia para nuestros objetivos comerciales y
-                            manteniéndonos a la vanguardia en un mundo en constante evolución.</p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+    <section class="shell section" id="curriculum">
+      <div class="section-head"><span class="kicker">03 / Trayectoria</span><h2>Experiencia y formación</h2></div>
+      <div class="career-grid">
+        <div>
+          <h3 class="column-heading">Experiencia profesional</h3>
+          <article class="panel timeline current"><span class="date">2023 — Actualidad</span><h3>Administrador de Nuevas Tecnologías</h3><p class="company">HDI Seguros <span>· Enfoque en IA</span></p><p>Adopción y evaluación de soluciones tecnológicas, gestión de iniciativas y evolución hacia aplicaciones de inteligencia artificial y automatización.</p>
+            <ul><li>Evaluación de herramientas de IA y oportunidades de integración.</li><li>Análisis de necesidades y alternativas tecnológicas para mejorar procesos.</li><li>Seguimiento de iniciativas, colaboración con equipos y consideración de calidad, seguridad y riesgos.</li></ul>
+          </article>
+          <article class="panel timeline"><span class="date">2022 — 2023</span><h3>Full-Stack Developer</h3><p class="company">SICAPVIP</p><p>Desarrollo de soluciones empresariales para comercio electrónico y gestión operativa.</p><ul><li>Aplicación móvil de e-commerce con React Native y Strapi.</li><li>Plataforma web de gestión de productos, ventas, compras e inventario con Python, Django y PostgreSQL.</li></ul></article>
         </div>
+        <div>
+          <h3 class="column-heading">Formación académica</h3>
+          <article class="panel timeline"><span class="date">2016 — 2021</span><h3>Ingeniería en Sistemas Computacionales</h3><p class="company">Universidad de Guanajuato</p><p>Formación en programación, sistemas informáticos y desarrollo de soluciones tecnológicas.</p></article>
+          <article class="panel timeline"><span class="date">2013 — 2016</span><h3>Preparatoria · Formación técnica</h3><p class="company">Colegio El Buen Consejo</p><p>Formación técnica en secretariado ejecutivo.</p></article>
+        </div>
+      </div>
     </section>
-
-    <!-- footer -->
-    <footer>
-        <a href="#inicio" class="arriba">
-            <i class="fa-solid fa-angles-up"></i>
-        </a>
-        <div class="redes">
-            <a href="https://www.facebook.com/AdolfoGG04" target="_blank"><i
-                class="fa-brands fa-facebook-f"></i></a>
-        <!-- <a href="https://twitter.com/AdolfoGG04_" target="_blank"><i class="fa-brands fa-twitter"></i></a> -->
-        <a href="https://www.instagram.com/adolfogg04/" target="_blank"><i
-                class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/adolfo-guti%C3%A9rrez/" target="_blank"><i
-                class="fa-brands fa-linkedin-in"></i></a>
-        <a href="mailto:adolfo.gutierrez@eprocess.com.mx"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-    </footer>
-
-    <script src="src/js/script.js"></script>
+    <section class="shell section" id="proyectos">
+      <div class="section-head"><span class="kicker">04 / Iniciativas</span><h2>Proyectos y líneas de trabajo</h2><p>Áreas de aplicación profesional y proyectos personales; sin divulgar información interna ni código privado.</p></div>
+      <div class="cards">
+        <article class="panel project"><span class="project-type">Área profesional · IA</span><h3>Evaluación de soluciones de IA</h3><p>Análisis de herramientas, calidad de respuestas, controles de seguridad y oportunidades de adopción de inteligencia artificial.</p><div class="tags"><span>LLM</span><span>Calidad</span><span>Guardrails</span></div></article>
+        <article class="panel project"><span class="project-type">Área profesional · Automatización</span><h3>Asistentes conversacionales</h3><p>Interés y trabajo de análisis en flujos conversacionales, detección de fallos y oportunidades de mejora de la experiencia de atención.</p><div class="tags"><span>Voicebots</span><span>Análisis</span><span>Experiencia de usuario</span></div></article>
+        <article class="panel project"><span class="project-type">Proyecto personal · Software</span><h3>Plataformas web y APIs</h3><p>Desarrollo de herramientas personales para administración de contenidos, integración de servicios y automatización.</p><div class="tags"><span>Full-stack</span><span>APIs</span><span>Automatización</span></div></article>
+        <article class="panel project"><span class="project-type">Proyecto personal · Tecnología retro</span><h3>Herramientas de emulación</h3><p>Experimentación con consolas retro, gestión de archivos y mejoras de usabilidad, con énfasis en estabilidad y preservación.</p><div class="tags"><span>Linux</span><span>Python</span><span>Emulación</span></div></article>
+        <article class="panel project public-project"><span class="project-type">Proyecto público</span><h3>Portafolio profesional</h3><p>Este sitio, desarrollado como presentación de mi experiencia, competencias y proyectos.</p><a class="inline-link" href="https://github.com/AdolfoGu/AdolfoGu.github.io" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a></article>
+      </div>
+    </section>
+    <section class="shell section" id="contacto">
+      <div class="contact panel">
+        <span class="kicker">05 / Conecta conmigo</span><h2>Hablemos de tecnología.</h2><p>Inteligencia artificial, automatización, desarrollo de software e innovación tecnológica.</p>
+        <div class="actions"><a class="button primary" href="https://www.linkedin.com/in/adolfo-guti%C3%A9rrez/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button secondary" href="https://github.com/AdolfoGu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>© Adolfo Gutiérrez · León, México</span><a href="#inicio">Volver arriba ↑</a></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      let chosen = null;
+      try { chosen = localStorage.getItem('ag-portfolio-theme'); } catch (_) {}
+      const update = () => {
+        const dark = (chosen || (media.matches ? 'dark' : 'light')) === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        button.textContent = dark ? '☀' : '☾';
+        button.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
+      };
+      update();
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        chosen = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('ag-portfolio-theme', chosen); } catch (_) {}
+        update();
+      });
+      if (media.addEventListener) media.addEventListener('change', update);
+    })();
+  </script>
 </body>
-
 </html>
