@@ -124,3 +124,35 @@ nav a:hover{color:var(--accent)}
 .github-live{display:grid;gap:15px;margin-top:16px}.github-live img{display:block;width:min(100%,440px);height:auto;border-radius:10px}.diagram{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin:20px 0}.diagram svg{display:block;width:100%;height:auto;color:var(--accent)}.diagram text{font-family:system-ui,sans-serif;fill:var(--text);font-size:13px}.diagram rect{fill:var(--surface);stroke:var(--accent);stroke-opacity:.5}.diagram path{stroke:var(--accent);fill:none;stroke-width:1.8}.diagram figcaption{font-size:.8rem;color:var(--muted);margin-top:12px}.screenshot-gallery{margin-top:16px}.screenshot-gallery img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px}.demo-results{min-height:52px}.section [hidden]{display:none!important}
 /* Inline links in CV prose must be recognizable without color alone. */
 .case-detail p a{text-decoration:underline;text-underline-offset:.15em}
+
+/* Editorial hierarchy and keyboard-accessible disclosure controls. */
+.hero {min-height:0;padding-block:clamp(32px,5vw,72px)}
+.hero h1, .section h2 {font-family:Georgia,serif;font-weight:500;letter-spacing:-.05em}
+.hero h1 {font-size:clamp(3.1rem,6vw,5.6rem)}
+.hero .lead {font-size:clamp(1.1rem,2vw,1.38rem);max-width:46ch}
+.hero .hero-visual {max-width:244px}
+.hero-visual .identity-card {background:transparent;box-shadow:none;border:0;text-align:center}
+.identity-card .motion-toggle {border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--text)}
+summary {color:var(--accent);font-weight:650;cursor:pointer;padding:10px 0}
+summary:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.skill-card small {color:var(--muted)}
+.repo-stats {display:flex;flex-wrap:wrap;gap:16px 32px}
+.repo-stats dd {margin:0;font-weight:700;font-size:1.35rem}
+.case-detail h4 {margin:16px 0 4px}
+.case-detail .actions {align-items:center}
+@media(max-width:620px){
+  .hero .hero-visual {max-width:100%}
+  .hero-visual .identity-card {display:flex;align-items:center;gap:16px;padding:0}
+  .hero-visual .identity-art {width:90px}
+  .hero-visual .motion-toggle {margin:0}
+}
+@media print{
+  .case-detail {padding:0;max-width:none;line-height:1.4;font-size:10pt}
+  .case-detail h1 {font-size:25pt}
+  .case-detail h2 {font-size:15pt}
+  .case-detail h3,.case-detail h4 {margin:10px 0 4px}
+  .case-detail p,.case-detail ul {margin:5px 0}
+  .case-detail h2,.case-detail h3,.case-detail h4 {break-after:avoid}
+  .case-detail li {break-inside:avoid}
+  .case-detail a {color:#174d53}
+}
