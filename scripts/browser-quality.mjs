@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const origin = 'http://127.0.0.1:8765';
 const browser = await chromium.launch({headless:true});
@@ -54,7 +55,26 @@ try {
           assert.equal(await motion.isVisible(),false,'motion toggle hidden when OS requests reduced motion');
           assert.equal(await page.locator('.identity-art .ring-spin').first().evaluate(el=>getComputedStyle(el).animationName),'none');
         }
-        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        // Execute the trusted test library via the browser automation context, not a page script tag.
+        // Keep the site's actual CSP enabled and separately test its enforcement below.
+        await page.evaluate(readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'));
+        if (!item.home) {
+          await page.evaluate(()=>{window.print=()=>{window.__printInvoked=true;};});
+          await page.locator('#print-cv').click();
+          assert.equal(await page.evaluate(()=>window.__printInvoked),true,'CV print handler works under CSP');
+        }
+        const blocked=await page.evaluate(async()=>{
+          const violation=new Promise(resolve=>{
+            document.addEventListener('securitypolicyviolation',event=>resolve(event.blockedURI==='inline'),{once:true});
+            setTimeout(()=>resolve(false),1500);
+          });
+          const script=document.createElement('script');
+          script.textContent='window.__unexpectedInlineExecution=true';
+          document.head.appendChild(script);
+          script.remove();
+          return (await violation) && !window.__unexpectedInlineExecution;
+        });
+        assert.equal(blocked,true,'CSP must block unauthorized inline scripts');
         const result=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
         const issues=result.violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.length,targets:v.nodes.map(n=>n.target)}));
         console.log(JSON.stringify({path:item.path,width:viewport.width,accessibility:issues,incomplete:result.incomplete.length}));
