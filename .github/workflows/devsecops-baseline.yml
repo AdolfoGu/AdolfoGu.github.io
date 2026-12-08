@@ -40,6 +40,11 @@ jobs:
               report = json.load(file)
           print("Findings:", len(report.get("results", [])))
           print("Scanner errors:", len(report.get("errors", [])))
+          for error in report.get("errors", []):
+              kind = error.get("type")
+              if isinstance(kind, list):
+                  kind = kind[0]
+              print(json.dumps({"scanner_error": kind, "level": error.get("level"), "code": error.get("code"), "path": error.get("path")}, ensure_ascii=True))
           for finding in report.get("results", []):
               print(json.dumps({"rule": finding.get("check_id"), "path": finding.get("path"), "line": finding.get("start", {}).get("line")}, ensure_ascii=True))
           PY
