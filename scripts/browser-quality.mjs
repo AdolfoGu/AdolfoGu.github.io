@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const origin = 'http://127.0.0.1:8765';
+const browser = await chromium.launch({headless:true});
+const pages = [
+  {path:'/', lang:'es', pdf:'/src/resources/CV.pdf', home:true},
+  {path:'/en/', lang:'en', pdf:'/src/resources/CV-EN.pdf', home:true},
+  {path:'/cv.html', lang:'es', pdf:'/src/resources/CV.pdf', home:false},
+  {path:'/en/cv.html', lang:'en', pdf:'/src/resources/CV-EN.pdf', home:false},
+];
+const failures=[];
+try {
+  for (const viewport of [{width:1280,height:900},{width:390,height:844}]) {
+    for (const item of pages) {
+      const context = await browser.newContext({viewport, reducedMotion:'reduce', colorScheme:'light'});
+      try {
+        await context.route('**/*', route => {
+          const u = new URL(route.request().url());
+          return u.origin===origin ? route.continue() : route.abort();
+        });
+        const page=await context.newPage();
+        const errors=[];
+        page.on('pageerror', err=>errors.push(err.name));
+        const response=await page.goto(origin+item.path,{waitUntil:'load'});
+        assert.equal(response.status(),200);
+        assert.equal(await page.locator('html').getAttribute('lang'),item.lang);
+        assert.equal(await page.locator('h1').count(),1);
+        assert.equal(await page.locator('main').count(),1);
+        assert.ok(await page.locator('a[download][href="'+item.pdf+'"]').count()>0);
+        const pdf=await context.request.get(origin+item.pdf);
+        assert.equal(pdf.status(),200);
+        assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+        assert.equal(overflow,false,'horizontal page overflow');
+        if(item.home) {
+          await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main-content');
+          const theme=page.locator('#theme-toggle');
+          await theme.click();
+          assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+          await page.reload();
+          assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+          await theme.click();
+          assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+          const motion=page.locator('#motion-toggle');
+          await motion.click();
+          assert.equal(await motion.getAttribute('aria-pressed'),'true');
+          await motion.click();
+          assert.equal(await motion.getAttribute('aria-pressed'),'false');
+        }
+        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        const result=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+        const issues=result.violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.length}));
+        console.log(JSON.stringify({path:item.path,width:viewport.width,accessibility:issues,incomplete:result.incomplete.length}));
+        if(issues.some(v=>v.impact==='critical'||v.impact==='serious')) failures.push(item.path+' '+viewport.width+': serious accessibility findings');
+        assert.deepEqual(errors,[],'uncaught JavaScript errors');
+        if(item.home) {
+          await page.locator('#language-alt').click();
+          await page.waitForURL(origin+(item.lang==='es'?'/en/':'/'));
+          assert.equal(await page.locator('html').getAttribute('lang'),item.lang==='es'?'en':'es');
+        }
+      } catch(error) {
+        failures.push(item.path+' '+viewport.width+': '+error.message);
+      } finally { await context.close(); }
+    }
+  }
+} finally { await browser.close(); }
+assert.deepEqual(failures,[],'Browser and accessibility checks failed');
