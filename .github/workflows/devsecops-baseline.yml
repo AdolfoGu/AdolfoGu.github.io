@@ -1,0 +1,66 @@
+name: DevSecOps baseline
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+      - security/devsecops-baseline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Semgrep (SAST)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Scan source without cloud account or telemetry
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/semgrep.json"
+          status=0
+          docker run --rm \
+            -e SEMGREP_SEND_METRICS=off \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/src \
+            -v "$GITHUB_WORKSPACE:/src:ro" -w /src \
+            semgrep/semgrep:1.180.0@sha256:529ee8a277ec8adc5b534d7c74eea0a47e9de21d62852b6ba7ac6ba9566845c3 \
+            semgrep scan --config p/default --metrics=off --disable-version-check --error --json /src > "$report" || status=$?
+          python3 - "$report" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as file:
+              report = json.load(file)
+          print("Findings:", len(report.get("results", [])))
+          print("Scanner errors:", len(report.get("errors", [])))
+          for finding in report.get("results", []):
+              print(json.dumps({"rule": finding.get("check_id"), "path": finding.get("path"), "line": finding.get("start", {}).get("line")}, ensure_ascii=True))
+          PY
+          exit "$status"
+
+  gitleaks:
+    name: Gitleaks (secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history (redacted, offline)
+        shell: bash
+        run: |
+          docker run --rm --network none \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb \
+            git --redact=100 --no-banner /repo
