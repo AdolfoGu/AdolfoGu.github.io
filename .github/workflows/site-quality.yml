@@ -1,0 +1,24 @@
+name: Portfolio quality
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 scripts/check_site.py
+      - run: python3 -m unittest discover -s lab -v
+      - run: node --check assets/site.js && node --check assets/lab.js
+      - name: Render CV PDFs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          for f in src/resources/CV.pdf src/resources/CV-EN.pdf; do
+            pdftotext "$f" - | grep -q Adolfo
+            pdftoppm -f 1 -l 1 -r 100 -png "$f" /tmp/cv-render
+          done

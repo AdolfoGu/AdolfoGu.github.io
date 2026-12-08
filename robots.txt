@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adolfogu.github.io/sitemap.xml

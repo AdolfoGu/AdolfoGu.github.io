@@ -1,0 +1,109 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5094 >>
+stream
+BT /F2 19 Tf 0.10 0.15 0.22 rg 48 793 Td (Juan Adolfo Guti\351rrez Gayt\341n) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 766 Td (AI & Technology Project Management) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 746 Td (Le\363n, Guanajuato, M\351xico | github.com/AdolfoGu | adolfogu.github.io) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 732 Td (PROFILE) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 712 Td (Computer Systems Engineering graduate \(degree holder\) from Universidad de Guanajuato. My) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 698 Td (background combines full-stack development, end-to-end project management, enterprise) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 684 Td (platform integration and digital transformation in insurance. I currently work at HDI) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 670 Td (Seguros, with a growing focus on AI evaluation, adoption and integration. I connect) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 656 Td (engineering, business and quality to deliver useful, secure and viable solutions.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 642 Td (HDI Seguros \(Eprocess\) | 2023 - Present) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 622 Td (New Technologies Administrator  |  IT Project Management & Integrations) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 608 Td (End-to-end technology project management in the insurance sector, currently focused on) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 594 Td (artificial intelligence and automation.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 580 Td (Artificial intelligence and automation - current focus) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 560 Td (- Technical and functional evaluation of generative AI platforms and LLM capabilities.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 546 Td (- Analysis of guardrails, response quality, safety controls and information protection.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 532 Td (- Voicebot and assistant conversation analysis: failures, transfers, abandonment and) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 518 Td (optimization opportunities.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 504 Td (- Identification of use cases, integration needs and automation opportunities, with) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 490 Td (attention to operational impact.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 476 Td (Project management, consulting and vendors) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 456 Td (- End-to-end delivery from requirements, design and development to testing, release and) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 442 Td (follow-up.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 428 Td (- Cross-functional coordination and monitoring of scope, schedules, risks and) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 414 Td (deliverables using Scrum.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 400 Td (- Evaluation of domestic and international vendors via RFI, technical-functional) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 386 Td (analysis and business cases.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 372 Td (- Functional, technical and executive documentation, diagrams and presentations to) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 358 Td (support decisions.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 344 Td (Development and integration) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 324 Td (- Design, administration and integration of REST APIs between enterprise systems and) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 310 Td (external service providers.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 296 Td (- Participation in developing responsive microfrontends and reusable React and Material) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 282 Td (UI components.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 268 Td (- Functional prototypes and PoCs using external APIs to validate technology before) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 254 Td (adoption.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 240 Td (- Participation in digital communication and enterprise modernization initiatives.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 226 Td (Quality and adoption) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 206 Td (- Planning and execution of functional, integration and user acceptance testing; issue) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 192 Td (follow-up before release.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 178 Td (- User training, adoption support, change management and monitoring of performance and) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 164 Td (usage.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 150 Td (- Participation in initiatives aimed at improving service coverage, response timeliness) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 136 Td (and user experience.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 122 Td (SICAPVIP | 2022-2023) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 102 Td (Software Developer  |  Full-Stack Developer) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 88 Td (- React Native and Strapi e-commerce mobile application with product, inventory,) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 74 Td (purchase and admin features.) Tj ET
+BT /F1 9 Tf 0.32 0.38 0.45 rg 48 30 Td (Adolfo Gutierrez | 1 / 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1501 >>
+stream
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 793 Td (- Python and Django enterprise platform for inventory, purchases, sales, accounting,) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 779 Td (human resources and branches.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 765 Td (- Business logic, PostgreSQL persistence and frontend/backend integration using JSON.) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 751 Td (TECHNOLOGY) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 731 Td (Python, Django, React, React Native, JavaScript, HTML, CSS, Material UI, Strapi,) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 717 Td (Microfrontends, PHP, C++, Java | REST APIs, JSON, Postman, API Testing, Keycloak,) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 703 Td (OAuth/OIDC | Docker, Kubernetes, AWS, AWS S3, Linux, Git, PostgreSQL, MySQL, MongoDB |) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 689 Td (Dynamics 365, Genesys Cloud, OCR, WhatsApp Business | Scrum, RFI, PoC, UAT, Business) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 675 Td (Case, Office) Tj ET
+BT /F2 12 Tf 0.03 0.40 0.44 rg 48 661 Td (EDUCATION AND LANGUAGES) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 641 Td (Universidad de Guanajuato  |  Yuriria  |  2016-2022. Degree and Mexican professional) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 627 Td (license.) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 613 Td (Spanish: native  |  English: intermediate) Tj ET
+BT /F1 10 Tf 0.10 0.15 0.22 rg 48 599 Td (Updated: December 2026) Tj ET
+BT /F1 9 Tf 0.32 0.38 0.45 rg 48 30 Td (Adolfo Gutierrez | 2 / 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000005601 00000 n 
+0000005737 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+7289
+%%EOF
