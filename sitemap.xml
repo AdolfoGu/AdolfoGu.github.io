@@ -1,25 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://adolfogu.github.io/</loc></url>
-<url><loc>https://adolfogu.github.io/cases/guardrails.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/voicebots.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/governance.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/r36s.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/hos.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/store.html</loc></url>
-<url><loc>https://adolfogu.github.io/cases/portfolio.html</loc></url>
-<url><loc>https://adolfogu.github.io/notes/guardrails.html</loc></url>
-<url><loc>https://adolfogu.github.io/notes/voicebots.html</loc></url>
-<url><loc>https://adolfogu.github.io/lab.html</loc></url>
-<url><loc>https://adolfogu.github.io/cv.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/guardrails.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/voicebots.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/governance.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/r36s.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/hos.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/store.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cases/portfolio.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/notes/guardrails.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/notes/voicebots.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/lab.html</loc></url>
-<url><loc>https://adolfogu.github.io/en/cv.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://adolfogu.github.io/</loc></url>
+  <url><loc>https://adolfogu.github.io/en/</loc></url>
+  <url><loc>https://adolfogu.github.io/cv.html</loc></url>
+  <url><loc>https://adolfogu.github.io/en/cv.html</loc></url>
+</urlset>

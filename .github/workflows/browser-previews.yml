@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Render portfolio and synthetic demos in Chrome
+      - name: Render bilingual portfolio in Chrome
         run: |
           set -eu
           mkdir -p previews
@@ -27,7 +27,7 @@ jobs:
           trap 'kill $!' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           chrome=$(command -v google-chrome || command -v chromium)
-          for pair in 'portfolio:/' 'guardrails:/lab.html#guardrails' 'voicebots:/lab.html#voicebots' 'governance:/lab.html#governance'; do
+          for pair in 'portfolio:/' 'portfolio-en:/en/'; do
             name=${pair%%:*}
             path=${pair#*:}
             "$chrome" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1280,900 --virtual-time-budget=2000 --screenshot="$(pwd)/previews/$name.png" "http://127.0.0.1:8765$path" >/tmp/chrome-preview.log 2>&1
@@ -35,10 +35,6 @@ jobs:
           done
           "$chrome" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$(pwd)/previews/social.png" "http://127.0.0.1:8765/assets/social-card.svg" >/tmp/chrome-social.log 2>&1
           test -s previews/social.png
-          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=2000 --dump-dom "http://127.0.0.1:8765/lab.html" >/tmp/lab-dom.html
-          grep -q 'REVISAR / BLOQUEAR' /tmp/lab-dom.html
-          grep -q 'Total registros sintéticos' /tmp/lab-dom.html
-          grep -q 'Puntuación: 12/25' /tmp/lab-dom.html
       - name: Publish actual browser captures to dedicated branch
         uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
         with:
