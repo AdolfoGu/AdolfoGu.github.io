@@ -36,7 +36,7 @@ jobs:
           "$chrome" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$(pwd)/previews/social.png" "http://127.0.0.1:8765/assets/social-card.svg" >/tmp/chrome-social.log 2>&1
           test -s previews/social.png
       - name: Publish actual browser captures to dedicated branch
-        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
+        uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
           target_branch: visual-preview
           build_dir: previews
